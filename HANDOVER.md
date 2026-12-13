@@ -2,6 +2,22 @@
 
 zukakuの現在の状態。次にこれを引き継ぐ人(人間でもAIでも)向け。
 
+## 2026-12-13: ジオリファレンス用の手がかり(生成側)
+
+- 仕様 [spec/georef-sheet.md](spec/georef-sheet.md)(ZK1)と [ADR 0016](adr/0016-georeference-cues-on-sheets.md) に沿って、
+  各シートの地図範囲の外側に ArUco の目印 8 個(地図と 1 セル離す)、QR、人間が読める
+  ZK1 文字列、方位記号、隣接シート名を印刷するようにした。ヘッダにアトラス ID を付けた。
+- 描画は vendored の maplibre-gl-atlas(`georef` オプション、ブランチ `georef-cues`)。
+  再ビルドしたら `dist/maplibre-gl-atlas.js(.map)` を `docs/vendor/` に写すこと。
+  QR 符号器 `uqr` を同梱したため、vendor のファイルは約 23KB から約 52KB になった。
+- ZK1 の文字列・アトラス ID・ページ ID・隣接ページは [docs/zk1.js](docs/zk1.js)(依存なし)。
+  `docs/index.html` と `scripts/render/atlas-page.html` の両方がこれを使う。
+  試験は `npm test`(`node --test tests/*.test.mjs`)。
+- スケールバーが約 17% 長かった問題をライブラリ側で直した(全ページ)。
+- **未確認**: 実際の PDF での目視と、目印が地図の角に正しく乗っているかの実測。
+  作業した環境では Chromium を取得できず、`npm run atlas` を実行できなかった。
+- **未着手**: 読み取り側(スキャン画像から変換を求める道具と合成試験)。
+
 ## 現状(2026-09-10時点) — MVPは実際にデプロイ・動作確認済み、印刷パイプラインの外部ライブラリ化が完了
 
 調査・設計から実装、そして**実際のGitHub上へのデプロイ・動作確認まで完了**。
