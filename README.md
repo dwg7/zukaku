@@ -46,8 +46,12 @@ node scripts/render/atlas.js --pages docs/requests/atlas-*.json --out atlas.pdf
 
 ## Scope
 
-Large-scale field maps only (roughly z12 and above) — no scan-back, no
-QR codes, no small-scale overview maps. See [CLAUDE.md](CLAUDE.md) for the
+Large-scale field maps only (roughly z12 and above) — no small-scale
+overview maps, and no server-side scan-back. Printing georeference cues
+(QR code, corner markers, a readable ID) on each sheet so scans can be
+georeferenced offline is being proposed in
+[ADR 0016](adr/0016-georeference-cues-on-sheets.md)
+(spec draft: [spec/georef-sheet.md](spec/georef-sheet.md)). See [CLAUDE.md](CLAUDE.md) for the
 full rationale and [DECISIONS.md](DECISIONS.md) for why things are built the
 way they are.
 
