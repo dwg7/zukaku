@@ -25,8 +25,8 @@ Field Papers は「印刷して持ち出し、書き込んで、スキャンし�
 生成にスコープを絞ることで、実装とメンテナンスのコストを最小化しました。
 2026-11のビエンチャンでの実地利用で「紙のどこが地図範囲か」がシートから読めない
 問題が実測されたため、**紙のシート自体に地理参照の手がかりを載せること**は
-対象に含める方向で見直し中です([ADR 0016](adr/0016-georeference-cues-on-sheets.md)、
-提案段階)。サーバー側の仕組みは引き続き作りません。
+対象に含めることにしました([ADR 0016](adr/0016-georeference-cues-on-sheets.md)、
+2026-12-13採用、実装はこれから)。サーバー側の仕組みは引き続き作りません。
 
 当初はzukaku自身がMartin+MapLibre Nativeのヘッドレスレンダリングを持つ構成
 ([ADR 0001](adr/0001-headless-rendering-approach.md))を検討していましたが、
@@ -38,7 +38,7 @@ Headless Chromium + MapLibre GL JS の構成に切り替えました。
 ## 3. スコープ(重要)
 
 - **対象**: 印刷して現場に持ち出すための、大縮尺のアトラスPDF生成のみ。
-- **対象(提案中、[ADR 0016](adr/0016-georeference-cues-on-sheets.md))**: 各シートに、
+- **対象(2026-12-13採用、[ADR 0016](adr/0016-georeference-cues-on-sheets.md))**: 各シートに、
   スキャン後に機械的に地理参照できる手がかり(QR、四隅の目印、人間が読めるID、
   スケールバー、方位記号)を印刷すること。仕様は[spec/georef-sheet.md](spec/georef-sheet.md)。
   座標情報の正本は紙の上に置き、QRは外部サーバーなしで読める平文とする。
