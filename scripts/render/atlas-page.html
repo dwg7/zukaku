@@ -36,6 +36,9 @@
   // serves the whole repo root), so no separate copy is needed here. Switch
   // to a real npm import once it's published; see zukaku HANDOVER.md.
   import { AtlasControl } from "../../docs/vendor/maplibre-gl-atlas.js";
+  // ZK1 georeference cues (ADR 0016) — the same module docs/index.html uses,
+  // so both render paths derive the same atlas ID and QR lines (spec R-7).
+  import { atlasId, georefFor, headerWithAtlasId } from "../../docs/zk1.js";
 
   const STARS = "https://stars.optgeo.org/style";
 
@@ -136,13 +139,14 @@
   // simply carries its own true @page and an orientation mismatch is a
   // complete non-issue. Each page's `orientation` is taken as-is from the
   // request JSON, exactly as it was under the old per-page render pipeline.
-  function toSheet(page) {
+  function toSheet(page, index, atlas) {
     const isIndex = !!page.grid;
     const sheet = {
       style: `${STARS}/${page.style || "positron"}`,
       orientation: page.orientation === "landscape" ? "landscape" : "portrait",
       role: isIndex ? "index" : "detail",
-      headerLeft: page.title ? `Zukaku: ${page.title}` : "Zukaku",
+      headerLeft: headerWithAtlasId(page.title ? `Zukaku: ${page.title}` : "Zukaku", atlas),
+      georef: georefFor(page, index, pages, atlas),
       headerRight: page.ref,
       padding: page.padding,
       bearing: page.bearing,
@@ -178,7 +182,10 @@
   });
 
   const atlasControl = new AtlasControl({
-    sheets: () => pages.map(toSheet),
+    sheets: async () => {
+      const atlas = await atlasId(pages);
+      return pages.map((page, i) => toSheet(page, i, atlas));
+    },
     showButton: false,
     neatline: false, // same as docs/index.html (ADR 0015)
   });

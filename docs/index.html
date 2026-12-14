@@ -247,6 +247,9 @@ import { Map as MapLibreMap } from "https://unpkg.com/maplibre-gl@6.6.0/dist/map
 // isn't published there yet — switch to an unpkg import once it is, and
 // delete docs/vendor/ (see HANDOVER.md).
 import { AtlasControl } from "./vendor/maplibre-gl-atlas.js";
+// ZK1 georeference cues (ADR 0016): atlas ID, page IDs, neighbours and the QR
+// line. Shared with scripts/render/atlas-page.html (spec R-7).
+import { atlasId, georefFor, headerWithAtlasId } from "./zk1.js";
 
 const STARS = "https://stars.optgeo.org/style";
 
@@ -668,8 +671,12 @@ function computePages() {
 // computePages() directly and are untouched: scripts/render/atlas.js (the
 // GitHub Actions path, not yet migrated) reads that exact JSON shape from
 // docs/requests/*.json, so its schema can't change here.
-function computeSheets() {
-  return computePages().map((page) => {
+async function computeSheets() {
+  const pages = computePages();
+  // Same request array the Share button sends, so a printed sheet and the
+  // Actions-rendered PDF of the same request carry the same atlas ID.
+  const atlas = await atlasId(pages);
+  return pages.map((page, index) => {
     const isIndex = !!page.grid;
     return {
       style: `${STARS}/${page.style}`,
@@ -682,10 +689,11 @@ function computeSheets() {
       // strategy-rotate never has a minority sheet left to rotate.
       orientation: isIndex ? state.orientation : page.orientation,
       role: isIndex ? "index" : "detail",
-      headerLeft: page.title ? `Zukaku: ${page.title}` : "Zukaku",
+      headerLeft: headerWithAtlasId(page.title ? `Zukaku: ${page.title}` : "Zukaku", atlas),
       headerRight: page.ref,
       padding: page.padding,
       renderScale: page.renderScale,
+      georef: georefFor(page, index, pages, atlas),
       decorate: isIndex
         ? (offscreenMap) => {
             const labelScale = page.renderScale ? Math.max(page.renderScale.x, page.renderScale.y) : 1;
