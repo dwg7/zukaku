@@ -45,7 +45,8 @@ Headless Chromium + MapLibre GL JS の構成に切り替えました。
   手がかりはすべて地図範囲の外側に置き、地図の上に重ねない。あわせて、スキャン画像から
   画像→経緯度の変換を求めるローカルの最小の道具を用意する。
   生成側(手がかりの印刷)は実装済みで、描画は maplibre-gl-atlas の `georef` オプション、
-  ZK1 の文字列とアトラス・ページの識別子は [docs/zk1.js](docs/zk1.js)。読み取り側は未実装。
+  ZK1 の文字列とアトラス・ページの識別子は [docs/zk1.js](docs/zk1.js)。読み取り側は
+  [reader/](reader/)(Python + OpenCV の CLI、[ADR 0017](adr/0017-scan-reader.md))。
 - **対象外**: Field Papers 型のサーバー側の仕組み(スキャンのアップロード、アトラスの
   記録、URLの照合)、OCR、手書き内容の自動読み取り、OSMへの自動書き込み。
   手書き記録と後処理(読み取り・人間のレビュー・OSMへの手作業反映)を分ける設計は維持する。
@@ -152,6 +153,9 @@ dwg7組織の他プロジェクト(kaga0など)にならい、以下の4ファ�
 - `spec/` — 印刷物の仕様書(読み取り側がこれだけで実装できるもの)。現在は
   ジオリファレンス用シート仕様([spec/georef-sheet.md](spec/georef-sheet.md))のみ。
   `docs/`はPages専用なのでここに置く。
+- `reader/` — 仕様の読み取り側の参考実装 `zk1read`(Python + OpenCV、
+  [ADR 0017](adr/0017-scan-reader.md))。スキャン画像から画像 → 経緯度の変換と、
+  地図範囲に補正した画像を作る。試験は `reader/tests/`(合成シート、pytest)。
 - PMTiles/MBTiles の実データはリポジトリに含めない(`.gitignore` 対象)。zukaku自身は
   タイル実データを持たない設計(ADR 0002)のため、該当する可能性は低い。
 

@@ -320,5 +320,17 @@ z14以上のタイルにしか存在しない**。ページがz12前後になる
 スケールバーの約17%の過大は、`object-fit: contain`の縮小率を掛けていなかったためと確認し、
 maplibre-gl-atlas側で全ページについて直した(実PDFでの確認は未実施)。ZK1の文字列・
 アトラスID・ページIDは`docs/zk1.js`に置き、ブラウザ内印刷とPlaywrightの両経路で共有する。
-読み取り側は未実装。
+読み取り側は D22 で実装。
 → [adr/0016](adr/0016-georeference-cues-on-sheets.md)
+
+## D22: 読み取り側の参考実装を `reader/` に Python + OpenCV で置く
+
+仕様 ZK1 の 6 節(読み取り側)を、このリポジトリの `reader/` に Python の CLI
+`zk1read` として実装した。依存は `opencv-python-headless`(ArUco・QR の検出と
+画像の補正)と `numpy` だけで、GDAL は必須にしない。出力は仕様 6 節の JSON 報告と、
+地図範囲に合わせて補正した PNG と EPSG:3857 の world file(地図範囲の中では
+紙の位置がメルカトル座標に線形なので厳密)。要確認のシートは `review/` に分ける。
+試験は、maplibre-gl-atlas の印刷と同じ規則で描いた合成シートを変形して行い、
+位置誤差は対角線の約 0.02%(基準 0.1%)。置き場所・言語・出力は 2026-12-14 に
+hfuさんが承認。実際の印刷とスキャンでの確認は未実施。
+→ [adr/0017](adr/0017-scan-reader.md)
