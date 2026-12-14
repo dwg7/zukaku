@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zk1read"
+version = "0.1.0"
+description = "Georeference scanned zukaku sheets from their ZK1 cues (QR + ArUco markers)."
+readme = "README.md"
+license = { text = "CC0-1.0" }
+requires-python = ">=3.10"
+dependencies = [
+  # cv2.aruco.ArucoDetector and QRCodeDetectorAruco need OpenCV ≥ 4.8.
+  "opencv-python-headless>=4.8",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+zk1read = "zk1read.cli:main"
+
+[tool.setuptools]
+packages = ["zk1read"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
