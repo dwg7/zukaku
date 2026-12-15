@@ -69,8 +69,12 @@ Headless Chromium + MapLibre GL JS の構成に切り替えました。
   (実際に[hfu/stars#6](https://github.com/hfu/stars/pull/6)でstdを追加した実績あり)。
   **`bvmap-starlight`(旧`bvmap-dark`と同じレイヤー構成・色とスプライトのみ違う)は国土地理院(GSI)の`optimal_bvmap`データに基づく日本国内専用**
   (実機確認済み、2026-08-30: ビエンチャンで表示すると完全に空白になる)。
-  **`bvmap-koicha-starlight`は`bvmap-starlight`の色変種で、北海道のみのカバレッジ**
-  (2026-11-08追加、オプション扱い)。両者とも詳細ブースト(ADR 0014)を適用。
+  **`bvmap-koicha-starlight`は`bvmap-starlight`と同じ色・スプライトだが、データは別のタイルセット**
+  (starsの`bvmap-koicha`。MLT形式で、bvmapのz+1の内容をzで見せる=建物はz13から。
+  dwg7/bvmap-koichaが作成)。2026-11-08にオプションとして追加した時点では北海道のみだったが、
+  **2026-11-27から全国版**(東京で描画確認済み、2026-12-14)。両者とも詳細ブースト(ADR 0014)を
+  適用し、目標ズームはどちらもz14のまま(koichaをz13目標にすると注記は大きくなるが住宅地の
+  建物が減るため、2026-12-14に見送り)。
   `positron`はグローバル(OSM planet)データで、日本国外にも対応。
   **`std`は国土地理院の「標準地図」ラスタタイル(256px、z5〜18)で、こちらも日本国内
   専用**([ADR 0010](adr/0010-gsi-std-raster-style.md)参照)。

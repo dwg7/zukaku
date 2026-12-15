@@ -266,7 +266,10 @@ const A4_ASPECT = { portrait: 210 / 297, landscape: 297 / 210 };
 // layers, different colors/sprite. Old shared URLs (#...&style=bvmap-dark)
 // are migrated in restoreStateFromHash(); old docs/requests/*.json that name
 // bvmap-dark still render, since stars still hosts that style.
-// bvmap-koicha-starlight is a variant covering only Hokkaido (added 2026-11-08).
+// bvmap-koicha-starlight (added 2026-11-08) is NOT a recolor of bvmap-starlight:
+// it reads a separate tileset (stars' `bvmap-koicha`, MLT-encoded, nationwide
+// since 2026-11-27) that shows bvmap's z+1 content at z — buildings from z13
+// instead of z14. Same colors/sprite as bvmap-starlight, different data.
 const STYLE_IDS = ["bvmap-starlight", "bvmap-koicha-starlight", "positron", "std"];
 
 // --- Detail boost (ADR 0014) ---
@@ -278,8 +281,9 @@ const STYLE_IDS = ["bvmap-starlight", "bvmap-koicha-starlight", "positron", "std
 // log2(k) levels deeper, so a detail page can print with z14 data at its
 // normal physical size. Cost: everything the style draws in px (labels,
 // icons) shrinks by k too — accepted by hfu for now (no compensation).
-// Both bvmap-starlight and bvmap-koicha-starlight share the same tiered
-// structure, so both apply detail boost.
+// bvmap-koicha-starlight is tiered too, but shifted one zoom level up (see
+// above), so it is boosted as well. It keeps the same z14 target: aiming at z13
+// shrinks labels less but thins out residential buildings (checked 2026-12-14).
 const BOOST_STYLES = new Set(["bvmap-starlight", "bvmap-koicha-starlight"]);
 const BOOST_TARGET_ZOOM = 14; // first zoom whose tiles carry buildings
 // k=4 is +2 zoom levels. Beyond that the canvas (capped at the GPU's max
