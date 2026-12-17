@@ -2,6 +2,24 @@
 
 zukakuの現在の状態。次にこれを引き継ぐ人(人間でもAIでも)向け。
 
+## 2026-12-17: 全体の整合チェック、bvmap-koicha-starlight の検証
+
+- `bvmap-koicha-starlight`(2026-11-08追加)は`bvmap-starlight`の色変種ではなく、別のタイルセット
+  (stars の`bvmap-koicha`、MLT、bvmapのz+1の内容をzで見せる)で、2026-11-27から全国版。
+  詳細ブーストの目標ズームはz14のまま([ADR 0018](adr/0018-bvmap-koicha-starlight-option.md)、D23)。
+  **未解決**: koichaは道路が白抜きの輪郭線で幹線の区別がつきにくく、町丁目の注記が大きく多い
+  (ブーストなしのz15以上で目立つ)。直すなら`dwg7/bvmap-koicha`のスタイル側。紙での読みやすさは未確認。
+- 全体を確認した結果: 公開サイトは`main`と一致、stars の5スタイルは200、旧`bvmap-dark`のリクエストも描画可、
+  Playwright(1.62.1)とmaplibre-gl(6.6.0)の版は一致、`npm test`は7件、`reader`のテストは97件が通る。
+  koicha・std・positronを混ぜた5ページ(縦横混在)を`atlas.js`でPDFにし、`zk1read`で読み戻して
+  5ページとも読めた(残差は最大0.003%)。
+- **直したバグ**: `zk1read`のJSON報告の`image_to_epsg3857`が小数10桁に丸められ、約1.5 mの誤差が出ていた
+  (補正画像とworld fileは無関係)。丸めをやめた。
+- **未確認のまま**: (1) 実際に印刷してスキャンしたシートの読み取り、(2) ZK1導入後のGitHub Actions上での描画
+  (手元の同じコードでは通る)、(3) `docs/vendor/`がmaplibre-gl-atlas最新ソースのビルドと一致するか
+  (オフラインで依存を取得できず照合できなかった。ライブラリ付属のデモ側は古く、georefなし)。
+- 追跡されていない`AGENTS.md`は、更新前の`CLAUDE.md`の写しで内容が古い(koichaの記述など)。
+
 ## 2026-12-14: ジオリファレンス用の手がかり(読み取り側)
 
 - [reader/](reader/) に読み取り側の参考実装 `zk1read`(Python + OpenCV)を置いた
@@ -43,8 +61,9 @@ zukakuの印刷パイプラインを[dwg7/maplibre-gl-atlas](https://github.com/
   サーバーを持たず、stars.optgeo.orgのデータをHeadless Chromium(Playwright)+
   MapLibre GL JS v6で直接レンダリングしてPDF化する([ADR 0002](adr/0002-headless-chromium-maplibre-gl-js.md))。
 - 用紙はA4のみ(portrait/landscape切替必須)、当面10ページ程度の規模、選択可能スタイルは
-  `bvmap-starlight`(日本国内専用・ベクタ、旧`bvmap-dark`を2026-10-03に置き換え、[ADR 0014](adr/0014-bvmap-detail-boost.md))/`positron`(グローバル・ベクタ)/`std`
-  (日本国内専用・ラスタ、[ADR 0010](adr/0010-gsi-std-raster-style.md))の3つ。
+  `bvmap-starlight`(日本国内専用・ベクタ、旧`bvmap-dark`を2026-10-03に置き換え、[ADR 0014](adr/0014-bvmap-detail-boost.md))/
+  `bvmap-koicha-starlight`(別タイルセットで建物が濃い、2026-11-27から全国版、[ADR 0018](adr/0018-bvmap-koicha-starlight-option.md))/
+  `positron`(グローバル・ベクタ)/`std`(日本国内専用・ラスタ、[ADR 0010](adr/0010-gsi-std-raster-style.md))の4つ。
   terrainは常に無効化、fill-extrusion・globe投影は使わない
   ([ADR 0004](adr/0004-terrain-and-fill-extrusion-policy.md))。
 
@@ -70,8 +89,9 @@ zukakuの印刷パイプラインを[dwg7/maplibre-gl-atlas](https://github.com/
 - レイアウト: 左上=スタイル選択、右上=都市プリセット、上部中央=行列+/-と向き切替、
   左下=「Make Atlas」(GitHubの新規ファイルURLを開いてPR起票を促す)・
   「Download JSON only」(ローカル/Docker向け)。
-- 概要ページ(A1/A2/B1/B2形式のグリッド参照)、8mm印刷マージン+図郭線+スケールバー+
-  方位記号+「Zukaku」ワードマークまで実装済み。都市名は印刷面から削除済み(パン後に
+- 概要ページ(A1/A2/B1/B2形式のグリッド参照)、15mm印刷マージン+スケールバー+
+  「Zukaku」ワードマークまで実装済み(図郭線は[ADR 0015](adr/0015-print-ui-neatline-and-scale-bar.md)で廃止、
+  方位記号は[ADR 0016](adr/0016-georeference-cues-on-sheets.md)で再び印刷)。都市名は印刷面から削除済み(パン後に
   ズレるため、ADR 0005)。
 - `bvmap-starlight`(旧`bvmap-dark`)は日本国内専用(ビエンチャンで空白になることを実機確認、CLAUDE.md 3節)。
 - **実ブラウザでの目視確認はユーザー自身が実施済み**(ビエンチャン・positron・2×2で
@@ -87,7 +107,7 @@ zukakuの印刷パイプラインを[dwg7/maplibre-gl-atlas](https://github.com/
   タイトル/インデックスを図郭の外(上マージン)に移動、さらに上下左右すべて15mm
   均一マージンにして、スケールバーも図郭の外(下マージン)へ移動。方位記号は廃止し、
   地図の回転も禁止(回転すると概要ページのbbox算出が壊れる実バグの修正を兼ねる)。
-  Playwright/Actions経路(`scripts/render/page.html`)とPrint in Browser経路
+  Playwright/Actions経路(当時の`scripts/render/page.html`、現在は`atlas-page.html`)とPrint in Browser経路
   (`docs/index.html`)の両方に同一のレイアウトを適用済み(2026-08-31)。
 - **Save Paper機能を追加**([ADR 0008](adr/0008-save-paper.md))。グリッドの各セル
   中央のトグルボタンをクリックすると、そのセルを印刷対象から除外できる(海だけ・

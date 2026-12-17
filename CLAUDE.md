@@ -26,7 +26,7 @@ Field Papers は「印刷して持ち出し、書き込んで、スキャンし�
 2026-11のビエンチャンでの実地利用で「紙のどこが地図範囲か」がシートから読めない
 問題が実測されたため、**紙のシート自体に地理参照の手がかりを載せること**は
 対象に含めることにしました([ADR 0016](adr/0016-georeference-cues-on-sheets.md)、
-2026-12-13採用、実装はこれから)。サーバー側の仕組みは引き続き作りません。
+2026-12-13採用、生成側・読み取り側とも実装済み、ADR 0017)。サーバー側の仕組みは引き続き作りません。
 
 当初はzukaku自身がMartin+MapLibre Nativeのヘッドレスレンダリングを持つ構成
 ([ADR 0001](adr/0001-headless-rendering-approach.md))を検討していましたが、
@@ -221,3 +221,9 @@ dwg7組織の他プロジェクト(kaga0など)にならい、以下の4ファ�
   バーの乱れ・インデックスラベルの字大・概要ページの回転・アスペクト比崩れ等)に
   対応し、すべてクローズ済み。現時点でopenなissueは無し。詳細は
   [HANDOVER.md](HANDOVER.md)参照。
+- 2026-10〜12: bvmap系の印刷の詳細ブースト([ADR 0014](adr/0014-bvmap-detail-boost.md))、
+  黒枠の廃止とスケールバーの修正([ADR 0015](adr/0015-print-ui-neatline-and-scale-bar.md))、
+  `bvmap-koicha-starlight`の追加([ADR 0018](adr/0018-bvmap-koicha-starlight-option.md))、
+  シートへの地理参照の手がかりの印刷([ADR 0016](adr/0016-georeference-cues-on-sheets.md))と
+  読み取り側の参考実装`reader/`([ADR 0017](adr/0017-scan-reader.md))を実装した。
+  実際の印刷・スキャンでの確認はまだ(HANDOVER.md参照)。

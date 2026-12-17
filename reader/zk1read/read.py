@@ -70,7 +70,9 @@ def read_sheet(image: np.ndarray, max_residual: float = DEFAULT_MAX_RESIDUAL) ->
         "transform": {
             "kind": f.kind,
             "image_to_uv": _round(f.image_to_uv, 14),
-            "image_to_epsg3857": _round(merc, 10),
+            # Not rounded: the perspective terms are ~1e-8 while the entries
+            # they scale are ~1e7 m, so 10 decimals cost over a metre.
+            "image_to_epsg3857": None if merc is None else merc.tolist(),
         },
         "residuals": res,
         "review": {"needed": bool(reasons), "reasons": reasons, "max_residual_ratio": max_residual},

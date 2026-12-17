@@ -62,7 +62,7 @@
 
   /* top-center, below grid-panel: map title (baked into the PDF's top-left
      brand label, "Zukaku: <title>" — this input box itself never appears in
-     the PDF, see scripts/render/page.html). */
+     the PDF). */
   #title-panel {
     top: 56px;
     left: 50%;
@@ -409,7 +409,7 @@ const map = new MapLibreMap({
   // is already present in the hash (i.e. this is a shared/reloaded URL),
   // MapLibre uses it instead of the center/zoom given here.
   hash: "map",
-  // ADR 0004: no 3D. Same reasoning as the headless renderer (page.html).
+  // ADR 0004: no 3D. Same reasoning as the headless renderer (scripts/render/atlas-page.html).
   projection: "mercator",
   // Rotation locked (2026-08-31 bug fix): computePages() builds each page's
   // bbox as [nw.lng, se.lat, se.lng, nw.lat] from two unprojected screen
@@ -663,7 +663,7 @@ function computePages() {
     // same effect as the browser's own "Ctrl + -" page zoom (same tiles
     // fetched, just displayed smaller), scripted instead of relying on
     // real browser zoom. Consumed by computeSheets() below and by
-    // scripts/render/page.html (via lib.js#renderPage's query string).
+    // scripts/render/atlas-page.html (via lib.js#renderAtlas).
     renderScale: { x: state.cols, y: state.rows },
   };
 
@@ -768,7 +768,7 @@ const atlasControl = new AtlasControl({
 });
 map.addControl(atlasControl, "top-right");
 
-// Same overview-page grid overlay as scripts/render/page.html: draw each
+// Same overview-page grid overlay as scripts/render/atlas-page.html: draw each
 // detail page's cell as a rectangle + grid-reference label.
 //
 // labelScale compensates for the zoom-level-shift trick (ADR 0009): this
