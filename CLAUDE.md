@@ -145,6 +145,8 @@ dwg7組織の他プロジェクト(kaga0など)にならい、以下の4ファ�
 | CLAUDE.md(このファイル) | 設計思想・スコープ・技術方針 | 最初 |
 | [HANDOVER.md](HANDOVER.md) | 現在の完成度・実装状態・次にやること | 2番目、引き継ぎ時 |
 | [DECISIONS.md](DECISIONS.md) | 「なぜこうなっているか」の索引(一段落要旨+リンク) | 疑問が生じたとき |
+| [GUIDE.md](GUIDE.md) | 現場で使う人向けの手引き(範囲指定から、スキャンの位置合わせまで) | 使うとき |
+| [FIELD-TEST.md](FIELD-TEST.md) | 実紙での印刷・スキャン・読み取りの確認手順と記録表 | 実地確認をするとき |
 
 - `adr/` — ADR(Architecture Decision Record)。技術選定や設計判断の詳細な
   根拠を1決定1ファイルで記録する。`DECISIONS.md` はこの索引であり内容を複製しない。

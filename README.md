@@ -63,6 +63,8 @@ PDF is visible to anyone, indefinitely. See
 
 ## Docs
 
+- [GUIDE.md](GUIDE.md) — user guide (Japanese): from picking an area to georeferencing the scan
+- [FIELD-TEST.md](FIELD-TEST.md) — checklist for the on-paper print/scan/read test (not yet done)
 - [CLAUDE.md](CLAUDE.md) — scope and design philosophy (read this first)
 - [HANDOVER.md](HANDOVER.md) — current state, what's next
 - [DECISIONS.md](DECISIONS.md) — index of design decisions
